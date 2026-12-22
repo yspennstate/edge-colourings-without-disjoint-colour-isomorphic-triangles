@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Edge-colourings of complete graphs without two disjoint colour-isomorphic triangles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(g(n)\) be the smallest number of colours in an edge-colouring of the complete graph \(K_n\) in which no two vertex-disjoint triangles carry the same multiset of colours. The colouring is not required to be proper. We construct such colourings with fewer than \(2176\,n^{5/6}\) colours, which disproves the conjecture, stated with a question of Conlon, that \(g(n)\) grows linearly in \(n\). In these colourings all triangles with a given multiset of colours have a common vertex. In the other direction we show that \(g(n)\ge((n-1)/80)^{3/4}\).
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 05C15; Secondary 05C35, 05C55.
+
+\noindent\textit{Keywords.} Edge-colouring, complete graph, colour-isomorphic triangles, repeated patterns, finite fields.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{nt:ci_s1}Two triangles in an edge-coloured complete graph are \emph{colour-isomorphic} if there is a bijection between their vertex sets that preserves the colours of the edges. Every bijection between the edge sets of two triangles is induced by a bijection between their vertex sets, so two triangles are colour-isomorphic exactly when their edges carry the same multiset of three colours. \leavevmode\phantomsection\label{nt:g_s1}We call an edge-colouring of \(K_n\) \emph{admissible} if no two vertex-disjoint triangles in it are colour-isomorphic, and we write \(g(n)\) for the smallest number of colours in an admissible edge-colouring of \(K_n\).
+
+Conlon~\cite[Question~14, p.~74]{conlon} asks for an estimate of \(g(n)\). \leavevmode\phantomsection\label{nt:c_s1}The report states that \(c\sqrt n\le g(n)\le n-4\) for some \(c>0\), that Conlon, Fox and Pham have shown \(g(n)\ge cn^{1/2+\varepsilon}\) for some \(\varepsilon>0\), and that \(g(n)\) is conjectured to grow linearly in \(n\), possibly even as \(n-O(1)\). We prove the following bounds.
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge 2\),
+\[
+\Bigl(\frac{n-1}{80}\Bigr)^{3/4}\le g(n)<2176\,n^{5/6}.
+\]
+In particular \(g(n)/n\to 0\) as \(n\to\infty\).
+\end{theorem}
+
+The upper bound shows that \(g(n)\) does not grow linearly, and hence that \(g(n)\) is not \(n-O(1)\). It is a statement about growth: \(2176\,n^{5/6}<n\) holds only for \(n>2176^6\approx 1.06\times10^{20}\). The construction itself uses fewer colours than vertices for some smaller \(n\), for instance at \(n=2^{42}\approx 4.4\times 10^{12}\), where it needs at most \(68\cdot2^{35}\approx 2.3\times10^{12}\) colours, but for small \(n\) the bound \(n-4\) is better. The lower bound has the exponent \(3/4\) in place of \(1/2+\varepsilon\) with an unspecified \(\varepsilon>0\). The exponents \(3/4\) and \(5/6\) do not meet, and the order of growth of \(g(n)\) remains open.
+
+\subsection*{Colourings that are not proper}
+
+The question does not ask for a proper colouring. This can be seen from the bound \(g(n)\le n-4\) itself, since a proper edge-colouring of \(K_n\) has at least \(n-1\) colours. For \(n\ge5\) the following colouring is admissible and has \(n-4\) colours: put the vertices in a linear order, give each of the first \(n-5\) vertices its own colour, use this colour on all edges from the vertex to later vertices, and use one further colour on all edges among the last five vertices. Two disjoint triangles cannot both lie among the last five vertices, and any other triangle has its first vertex determined by its repeated colour. The colourings that prove \cref{thm:main} are not proper either. The restriction to disjoint triangles matters: Pil\'sniak and Wo\'zniak~\cite{PW} show that an edge-colouring of \(K_n\), proper or not, in which all triangles have different multisets of colours has at least \(n-1\) colours for \(n\ge4\).
+
+For proper colourings the corresponding problem has a different answer. \leavevmode\phantomsection\label{nt:f_s1}Conlon and Tyomkyn~\cite{CT} introduced the function \(f_k(n,H)\), the smallest number of colours in a proper edge-colouring of \(K_n\) without \(k\) vertex-disjoint colour-isomorphic copies of a graph \(H\). They observe that without the restriction to proper colourings the character of the question changes completely, and give the colouring of an edge by its smaller endpoint, which has \(n-1\) colours and no two disjoint edges of the same colour. If \(H\) contains an odd cycle, then \(n-1\le f_k(n,H)\le n+1\) by~\cite[Remark~1.2 and Theorem~2.3]{CT}, and \(f_2(n,K_3)=n\) for odd \(n\), as noted after the proof of~\cite[Theorem~2.3]{CT}. Botler, Colucci, Matias, Mota, Parente and Secco~\cite{ETC} determine \(f_2(n,K_3)\) for a further infinite set of values of \(n\). For bipartite \(H\) the function \(f_k(n,H)\) has been studied for even cycles by Ge, Jing, Xu and Zhang~\cite{XZJG} and by Janzer~\cite{Janzer}, for subdivisions of complete graphs by Xu and Ge~\cite{XG}, and for rooted powers of trees and subdivisions of complete bipartite graphs by Liu and Yang~\cite{LY}.
+
+The problem is also related to the generalized Ramsey problem of Erd\H{o}s and Gy\'arf\'as~\cite{EG}, see also Conlon, Fox, Lee and Sudakov~\cite{CFLS}, in which every complete subgraph of a given size has to receive at least a given number of colours. Two disjoint colour-isomorphic triangles span six vertices whose \(15\) edges carry at most \(3+9=12\) colours. An edge-colouring in which every \(K_6\) receives at least \(13\) colours is therefore admissible. This is the case of two triangles in a relation between the two problems that Balogh, English, Heath and Krueger~\cite[Section~1.1]{BEHK} state for \(k\) copies of a graph \(H\), under a condition on the numbers of vertices and edges of \(H\) that two triangles satisfy. They refine the given colouring to a proper one, which increases the number of colours by at most a constant factor, and conclude that the corresponding generalized Ramsey number is at least of the order of \(f_k(n,H)\). An admissible colouring, on the other hand, may have copies of \(K_6\) with very few colours.
+
+\subsection*{Outline}
+
+In the construction of \cref{sec:upper} the vertices are divided into \(q^2\) groups of \(q^4\) vertices each. The colour of an edge between two groups records the sum of the two group indices, one value of an affine function that encodes the position of the vertex in the lower group, the remainder of the lower group index on division by \(q\), and one further bit. For a triangle with vertices in three groups the three sums determine the groups, and two values of the affine function determine a vertex. The main difficulty is a triangle that meets only two groups, where the colour of the edge inside a group must reveal which of the two groups it lies in. For this purpose each such edge has two possible evaluation points, one of which is selected so that a single bit distinguishes the two cases. The lower bound is proved in \cref{sec:lower} by choosing one representative triangle for every multiset of colours and counting the triangles that meet their representatives.
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection*{Groups, labels and fields}
+
+\leavevmode\phantomsection\label{nt:q_s2}Let \(q=2^d\) with an integer \(d\ge1\), and put \(m=q^2\) and \(s=q^4\). \leavevmode\phantomsection\label{nt:grp_s2}The vertices are the pairs \((i,x)\) of integers with \(0\le i<m\) and \(0\le x<s\). We call \(i\) the \emph{group} and \(x\) the \emph{label} of the vertex. In this section \(i,j,k\) always denote groups and \(x,y,z\) denote labels. There are \(ms=q^6\) vertices. Write
+\[
+i=qa_i+b_i,\qquad 0\le a_i,b_i<q,
+\]
+and let \(x_r\), \(0\le r\le3\), be the four base-\(q\) digits of \(x\), so that \(x=x_0q^3+x_1q^2+x_2q+x_3\) and leading zeros are allowed. Sums and remainders of group indices are taken in the integers.
+
+\leavevmode\phantomsection\label{nt:F_s2}Let \(F\) be the field with \(8q\) elements and \(E\) the field with \(m\) elements. Both have characteristic \(2\). Fix a basis of \(F\) over \(\mathbb F_2\) whose first vector is \(1\), and identify the integer \(\kappa\in\{0,\dots,8q-1\}\) with the element of \(F\) whose coordinates are the binary digits of \(\kappa\), where the units digit is the coordinate of the basis vector \(1\). With this identification the difference of two elements of \(F\) is the bitwise sum modulo \(2\) of the two integers, and for even \(\kappa\) the integer \(\kappa+1\) is also the field element \(\kappa+1\). In particular \(a_i\) and \(b_i\) are elements of \(F\), and we define
+\[
+H_i(t)=a_i+tb_i\qquad(t\in F).
+\]
+Different groups have different functions \(H_i\). \leavevmode\phantomsection\label{nt:slope_s2}We call \(b_i\) the \emph{slope} of the group \(i\).
+
+\leavevmode\phantomsection\label{nt:P_s2}There are \(m^2=s\) affine functions \(E\to E\). Assign them bijectively to the labels and write \(P_x\) for the function assigned to \(x\). Fix distinct elements \(\theta_0,\dots,\theta_{m-1}\) of \(E\). Two values of an affine function over a field at distinct arguments determine the function. Hence \(P_x(\theta_j)=P_y(\theta_j)\) for at most one \(j\) if \(x\ne y\), and for \(j\ne k\) the pair \((P_x(\theta_j),P_x(\theta_k))\) determines \(x\).
+
+\leavevmode\phantomsection\label{nt:lam_s2}For \(b,b'\in\{0,\dots,q-1\}\) with \(b\ne b'\), let \(\lambda_{bb'}\colon F\to\mathbb F_2\) be the coordinate at the lowest binary position in which \(b\) and \(b'\) differ. This map is additive and \(\lambda_{bb'}(b-b')=1\). For \(b=b'\) let \(\lambda_{bb'}\) be the zero map.
+
+\subsection*{The colouring}
+
+\leavevmode\phantomsection\label{nt:ext_s2}An edge between different groups, \((i,x)(j,y)\) with \(i<j\), receives the \emph{external} colour
+\begin{equation}\label{eq:ext}
+\bigl(1,\ i+j,\ b_i,\ \lambda_{b_ib_j}(a_j),\ P_x(\theta_j)\bigr).
+\end{equation}
+Since \(i+j\equiv b_i+b_j\pmod q\), the second and third entries determine \(b_j\). An external colour thus determines the slopes \(b_i\) and \(b_j\) of the lower and the upper group, together with the bit \(\lambda_{b_ib_j}(a_j)\).
+
+\leavevmode\phantomsection\label{nt:int_s2}Now consider an edge inside a group, \((i,x)(i,y)\) with \(x<y\). Let \(r\in\{0,1,2,3\}\) be the first position in which the digits of \(x\) and \(y\) differ, so that \(x_r<y_r\). Put
+\[
+t_0=2(qr+x_r),\qquad t_1=t_0+1 .
+\]
+These are integers in \(\{0,\dots,8q-1\}\), and therefore elements of \(F\) with \(t_1-t_0=1\) in \(F\). Different pairs \((r,x_r)\) give disjoint pairs \(\{t_0,t_1\}\). We select \(e\in\{0,1\}\) as follows. Suppose that there is a group \(j>i\) with \(P_x(\theta_j)=P_y(\theta_j)\) and \(b_i\ne b_j\). Such a \(j\) is unique, and we take the \(e\) for which
+\begin{equation}\label{eq:choice}
+\lambda_{b_ib_j}\bigl(H_i(t_e)-t_eb_j\bigr)\ne\lambda_{b_ib_j}(a_j).
+\end{equation}
+Exactly one \(e\) has this property, because \(H_i(t)-tb_j=a_i+t(b_i-b_j)\), so that the arguments of \(\lambda_{b_ib_j}\) on the left for \(e=1\) and \(e=0\) differ by \(b_i-b_j\), and \(\lambda_{b_ib_j}(b_i-b_j)=1\). If there is no such \(j\), we take \(e=0\). \leavevmode\phantomsection\label{nt:intc_s2}The edge receives the \emph{internal} colour
+\begin{equation}\label{eq:int}
+\bigl(0,\ x,\ r,\ e,\ H_i(t_e)\bigr).
+\end{equation}
+It depends only on the edge. \leavevmode\phantomsection\label{nt:evp_s2}The entries \(x,r,e\) determine the \emph{evaluation point} \(t_e\).
+
+The colouring is not proper, since all edges from a vertex \((i,x)\) to a fixed group \(j>i\) have the same colour.
+
+\begin{proposition}\label{prop:decode}
+In this colouring all triangles with the same multiset of colours have a common vertex. In particular the colouring is admissible.
+\end{proposition}
+
+\begin{proof}
+We show that the multiset of colours of a triangle determines one of its vertices. The number of internal colours in the multiset, counted with multiplicity, is three, one or zero according to whether the vertices lie in one, two or three groups. We treat the three cases separately.
+
+\smallskip\noindent\emph{One group.} Let the vertices be \((i,x),(i,y),(i,z)\) with \(x<y<z\). The smallest label stored in the three colours is \(x\). \leavevmode\phantomsection\label{nt:rp_s2}Let \(r\) and \(r'\) be the first positions in which the digits of \(x,y\) and of \(y,z\) differ. The pairs \((r,x_r)\) and \((r',y_{r'})\) are different, since \(x_r<y_r\). The evaluation points of the edges between \(x,y\) and between \(y,z\) are therefore distinct. So the three colours contain the values of \(H_i\) at two or more distinct points, and they determine these points. Two of the values determine \(H_i\) and hence \(i\). The multiset determines the vertex \((i,x)\).
+
+\smallskip\noindent\emph{Two groups.} Let \(i<j\) be the two groups, and write \(b=b_i\) and \(b'=b_j\). \leavevmode\phantomsection\label{nt:eta_s2}The external colours determine \(b\), \(b'\) and the bit \(\eta=\lambda_{bb'}(a_j)\). The internal colour \((0,x,r,e,h)\) determines its evaluation point \(t=t_e\), and \(h\) is the value at \(t\) of the function of the group that contains two of the vertices. \leavevmode\phantomsection\label{nt:rep_s2}We call this group the \emph{repeated} group. If this group has the slope \(\sigma\), then its index is \(q(h-t\sigma)+\sigma\), where \(h-t\sigma\) is computed in \(F\). So it is enough to determine whether \(\sigma=b\) or \(\sigma=b'\). Once the repeated group is known, the triangle has the vertex with label \(x\) in this group.
+
+If \(b=b'\), there is nothing to decide. If the two external colours are different, then the repeated group is \(i\), because a single vertex in the lower group gives both external edges the same colour by~\eqref{eq:ext}. There remains the case that \(b\ne b'\) and the external colours are equal, shown in \cref{fig:two}. If the repeated group is \(j\), then \(h=a_j+tb'\), and hence
+\[
+\lambda_{bb'}(h-tb')=\lambda_{bb'}(a_j)=\eta .
+\]
+If the repeated group is \(i\), let \(x<y\) be the labels of the two vertices in it. Equality of the external colours gives \(P_x(\theta_j)=P_y(\theta_j)\). Thus \(j\) is the group that was used in the selection of \(e\), and~\eqref{eq:choice} states that
+\[
+\lambda_{bb'}(h-tb')\ne\eta .
+\]
+The multiset determines \(\lambda_{bb'}(h-tb')\) and \(\eta\), and so it determines the repeated group.
+
+\smallskip\noindent\emph{Three groups.} Let the groups be \(i<j<k\). The second entries of the three colours are \(i+j<i+k<j+k\). The sum of the two smaller ones minus the largest is \(2i\), which determines \(i\), and then \(j\) and \(k\). The colours with second entries \(i+j\) and \(i+k\) contain \(P_x(\theta_j)\) and \(P_x(\theta_k)\), where \(x\) is the label of the vertex in group \(i\). These two values determine \(x\), and so the multiset determines the vertex \((i,x)\).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small},v/.style={circle,fill=black,inner sep=1.6pt}]
+\begin{scope}
+\draw (0,0) ellipse (0.95 and 1.55);
+\draw (4.4,0) ellipse (0.95 and 1.55);
+\node at (0,-1.95) {group $i$, slope $b$};
+\node at (4.4,-1.95) {group $j$, slope $b'$};
+\node[v,label=left:{$x$}] (a) at (0.1,0.85) {};
+\node[v,label=left:{$y$}] (c) at (0.1,-0.85) {};
+\node[v] (z) at (4.3,0) {};
+\draw[very thick] (a)--(c) node[midway,left] {$h$};
+\draw[dashed] (a)--(z) (c)--(z);
+\node at (2.2,-2.75) {(a) $i$ is repeated: $\lambda_{bb'}(h-tb')\ne\eta$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\draw (0,0) ellipse (0.95 and 1.55);
+\draw (4.4,0) ellipse (0.95 and 1.55);
+\node at (0,-1.95) {group $i$, slope $b$};
+\node at (4.4,-1.95) {group $j$, slope $b'$};
+\node[v] (u) at (0.1,0) {};
+\node[v,label=right:{$x$}] (p) at (4.3,0.85) {};
+\node[v,label=right:{$y$}] (w) at (4.3,-0.85) {};
+\draw[very thick] (p)--(w) node[midway,right] {$h$};
+\draw[dashed] (u)--(p) (u)--(w);
+\node at (2.2,-2.75) {(b) $j$ is repeated: $\lambda_{bb'}(h-tb')=\eta$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two kinds of triangle in two groups \(i<j\) whose external edges (dashed) have the same colour. The internal edge (thick) stores the smaller label \(x\) and the value \(h\) at the point \(t\). In (b) the relation holds because \(h-tb'=a_j\). In (a) it fails because of the selection~\eqref{eq:choice} of the evaluation point.}
+\label{fig:two}
+\end{figure}
+
+\begin{proof}[Proof of the upper bound in \cref{thm:main}]
+There are at most \(s\cdot4\cdot2\cdot8q=64q^5\) internal colours. The sum of two distinct group indices is one of the integers \(1,\dots,2m-3\), so there are at most \(2m\cdot q\cdot2\cdot m=4q^5\) external colours. The colouring uses at most \(68q^5\) colours on \(q^6\) vertices.
+
+Let \(n\ge2\), and let \(q\) be the least power of two with \(q\ge n^{1/6}\). Then \(q\ge2\), and \(q<2n^{1/6}\) because \(q/2<n^{1/6}\). The restriction of an admissible colouring to a set of \(n\) vertices is admissible, and \(n\le q^6\). Hence
+\[
+g(n)\le68q^5<68\cdot2^5\,n^{5/6}=2176\,n^{5/6}.\qedhere
+\]
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\leavevmode\phantomsection\label{nt:R_s3}Fix \(n\ge2\), and let \(N\) be an integer that maximizes \((N-1)/g(N)\) over \(2\le N\le n\). Put
+\[
+k=g(N),\qquad R=\frac{N-1}{k},
+\]
+and let \(c\) be an admissible colouring of \(K_N\) with \(k\) colours. The colouring of an edge by its smaller endpoint is admissible, since the repeated colour of a triangle is its smallest vertex. Hence \(1\le k\le N-1\).
+
+If \(c\) uses \(\ell\) colours on the edges inside a set of \(t\) vertices, then
+\begin{equation}\label{eq:ratio}
+t\le1+R\ell .
+\end{equation}
+For \(2\le t\le N\) this follows from \(\ell\ge g(t)\) and \((t-1)/g(t)\le R\), and for \(t\le1\) it is trivial.
+
+\leavevmode\phantomsection\label{nt:S_s3}For every multiset of three colours that occurs on a triangle, choose one triangle with this multiset as its \emph{representative}. Since \(c\) is admissible, every triangle has a vertex in common with the representative of its multiset. For a colour \(\alpha\) let \(S_\alpha\) be the union of the vertex sets of the representatives of all occurring multisets \(\{\alpha,\alpha,\beta\}\), where \(\beta\) runs over all colours including \(\alpha\). Then \(|S_\alpha|\le3k\). \leavevmode\phantomsection\label{nt:good_s3}We call an edge of colour \(\alpha\) \emph{good} if both of its endpoints lie in \(S_\alpha\).
+
+\begin{lemma}\label{lem:edges}
+At most \(\frac{13}{2}kN\) edges of \(K_N\) are not good.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:V_s3}Fix a colour \(\alpha\). In this section the letters \(u,v,w,x,y,z\) denote vertices of \(K_N\). Two edges \(uv\) and \(uw\) of colour \(\alpha\) with \(u,v,w\notin S_\alpha\) would form a triangle with multiset \(\{\alpha,\alpha,c(vw)\}\) that is disjoint from the representative of this multiset. Hence the edges of colour \(\alpha\) with no endpoint in \(S_\alpha\) form a matching, and there are at most \(N/2\) of them.
+
+\leavevmode\phantomsection\label{nt:A_s3}For \(x\in S_\alpha\) let \(A_x\) be the set of vertices \(y\notin S_\alpha\) with \(c(xy)=\alpha\), and let \(\nu_x\) be the number of colours on the edges inside \(A_x\). If \(\beta\) is one of these colours, on an edge \(yz\) say, then the triangle \(xyz\) has the multiset \(\{\alpha,\alpha,\beta\}\) and meets the representative of this multiset. Since \(y\) and \(z\) are not in \(S_\alpha\), the vertex \(x\) belongs to the representative. For given \(\beta\) this is possible for at most three vertices \(x\), and therefore \(\sum_{x\in S_\alpha}\nu_x\le3k\). By~\eqref{eq:ratio} the number of edges of colour \(\alpha\) with exactly one endpoint in \(S_\alpha\) is
+\[
+\sum_{x\in S_\alpha}|A_x|\le|S_\alpha|+R\sum_{x\in S_\alpha}\nu_x\le3k+3kR .
+\]
+Summing over the \(k\) colours, and using \(k\le N-1\) and \(kR=N-1\), we find that the number of edges that are not good is at most
+\[
+k\Bigl(\frac N2+3k+3kR\Bigr)\le k\Bigl(\frac N2+6(N-1)\Bigr)\le\frac{13}{2}kN.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:tri}
+At most \(27k^4\) triangles of \(K_N\) have three good edges.
+\end{lemma}
+
+\begin{proof}
+Let \(x\) be a common vertex of such a triangle and the representative of its multiset, let \(y,z\) be the other two vertices of the triangle, and put \(\alpha=c(xy)\) and \(\beta=c(xz)\). Since \(xy\) is good, \(y\in S_\alpha\), so there are at most \(k\cdot3k\) possibilities for the pair \((\alpha,y)\). In the same way there are at most \(3k^2\) possibilities for \((\beta,z)\). These two pairs determine the multiset \(\{\alpha,\beta,c(yz)\}\) and with it the representative, which leaves at most three possibilities for \(x\). In total there are at most \(3k^2\cdot3k^2\cdot3=27k^4\) such triangles.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{thm:main}]
+We first show that
+\begin{equation}\label{eq:R}
+R\le80k^{1/3}.
+\end{equation}
+If \(N<80k\), then \(R<80\le80k^{1/3}\). Let \(N\ge80k\). An edge lies in \(N-2\) triangles, so by \cref{lem:edges} the proportion of triangles with an edge that is not good is at most
+\[
+\frac{\frac{13}{2}kN(N-2)}{\binom N3}=\frac{39k}{N-1}\le\frac{39k}{79k}<\frac12 ,
+\]
+where we used \(N-1\ge80k-1\ge79k\). So more than half of all triangles have three good edges, and \cref{lem:tri} gives \(\frac12\binom N3\le27k^4\). Since \(N\ge80\),
+\[
+\frac12\binom N3=\frac{N^3}{12}\Bigl(1-\frac1N\Bigr)\Bigl(1-\frac2N\Bigr)\ge\frac{N^3}{16}.
+\]
+Hence \(N^3\le432k^4\), and \(R<N/k\le432^{1/3}k^{1/3}<8k^{1/3}\). This proves~\eqref{eq:R}.
+
+By the choice of \(N\) we have \((n-1)/g(n)\le R\), and \(k=g(N)\le g(n)\) because restrictions of admissible colourings are admissible. With~\eqref{eq:R} this gives
+\[
+\frac{n-1}{g(n)}\le80\,g(n)^{1/3},
+\]
+which is the lower bound in \cref{thm:main}.
+\end{proof}
+
+\begin{remark}\label{rem:const}
+The proof shows that \(R<80\) or \(R<432^{1/3}k^{1/3}\), and therefore
+\[
+g(n)\ge\min\Bigl\{\frac{n-1}{80},\ \frac{(n-1)^{3/4}}{432^{1/4}}\Bigr\}.
+\]
+The second term is the smaller one for \(n\ge94816\), so the constant \(80^{-3/4}\approx0.037\) can be replaced by \(432^{-1/4}\approx0.219\) for these \(n\). The constants in \cref{thm:main} are not claimed to be best possible.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Determine the order of growth of \(g(n)\), or at least the limit of \(\log g(n)/\log n\), if it exists; by \cref{thm:main} it lies between \(3/4\) and \(5/6\). In the construction, the entry \(b_i\) in~\eqref{eq:ext} and the entry \(H_i(t_e)\) in~\eqref{eq:int} are needed only for triangles in one or two groups. Without them there would be \(O(n^{2/3})\) colours, and each of them contributes a factor of order \(q\), about \(n^{1/6}\). By the lower bound a factor of order \(n^{1/12}\) cannot be avoided. In the lower bound, the proof of \cref{lem:tri} counts the pairs \((\alpha,y)\) and \((\beta,z)\) independently of each other.
+\item The colouring of \cref{sec:upper} has the property that all triangles with the same multiset of colours have a common vertex, which is stronger than admissibility. Is the smallest number of colours with this property of the same order as \(g(n)\)? The proof in \cref{sec:lower} uses only that each triangle meets one fixed representative and does not distinguish the two properties.
+\item Suppose that two disjoint triangles with the same multiset of colours are allowed, but not three. If the representative of a multiset is replaced by the union of a maximal family of disjoint triangles with this multiset, which has at most six vertices, then the proof in \cref{sec:lower} still gives a lower bound of order \(n^{3/4}\). The same holds for any fixed number of repetitions. Are fewer colours than \(g(n)\), in order of magnitude, sufficient for some fixed number? The construction in \cref{sec:upper} does not become cheaper when more repetitions are allowed.
+\item An admissible colouring has no two disjoint colour-isomorphic copies of any graph \(H\) that contains a triangle, so \(O(n^{5/6})\) colours suffice for all such \(H\). For which graphs \(H\) without triangles does a sublinear number of colours suffice? For a single edge it does not: a colour class without two disjoint edges is a star or a triangle, so at least \(n/2\) colours are needed for \(n\ge4\). The proof of \cref{prop:decode} recovers three groups from their three pairwise sums. For a longer odd cycle whose vertices lie in different groups, the sums of the group indices along the cycle, taken in cyclic order, determine the groups in the same way; this is the argument of Conlon and Tyomkyn in the proof of~\cite[Theorem~2.3]{CT}. Our proof does not cover odd cycles with several vertices in one group.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is required for the proofs. The source files, the compiled paper and the short script \texttt{check.py}, which tests the colouring of \cref{sec:upper} on all triangles for \(q=2\) and tests the three cases of the proof of \cref{prop:decode} for \(q=4\), are at \url{https://github.com/yspennstate/edge-colourings-without-disjoint-colour-isomorphic-triangles}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}, and its research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks David Conlon, who posed the question~\cite{conlon} addressed here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The project uses Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author chose the project, its goals and its list of problems, from which Question~14 of~\cite{conlon} was taken, and directed the work of the agents. Results known before this work are the bounds stated with the question in~\cite{conlon} and the results on proper colourings discussed in \cref{sec:intro}, in particular the theorem of Conlon and Tyomkyn~\cite{CT} for graphs that contain an odd cycle, and the relation to the generalized Ramsey problem stated in~\cite{BEHK}; \cref{thm:main,prop:decode,lem:edges,lem:tri} and their proofs are the contribution of this paper.
+For this paper an OpenAI Codex agent developed the colouring and the proofs of both bounds, tested the colouring on small cases by computer and wrote a first draft. A Claude (Anthropic) agent then read both proofs line by line, compared the statement with the question in the report, searched the literature and tested the colouring with a separate program. A second Claude agent (Claude Opus 5.6) derived every step of both proofs again, added \cref{rem:const}, wrote the script \texttt{check.py}, checked the bibliographic records of the mathematical references and wrote the manuscript. Two further Claude agents refereed the manuscript, and their corrections were made.
+No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[BEHK23]{BEHK} J.~Balogh, S.~English, E.~Heath and R.~A.~Krueger, \emph{Lower bounds on the Erd\H{o}s--Gy\'arf\'as problem via color energy graphs}, J.~Graph Theory 103 (2023), no.~2, 378--409. \url{https://doi.org/10.1002/jgt.22924}; \url{https://arxiv.org/abs/2102.11466}.
+
+\bibitem[BCMMPS22]{ETC} F.~Botler, L.~Colucci, P.~Matias, G.~Mota, R.~Parente and M.~Secco, \emph{Proper edge colorings of complete graphs without repeated triangles}, in: Anais do VII Encontro de Teoria da Computa\c{c}\~ao (ETC 2022), 65--68. \url{https://doi.org/10.5753/etc.2022.222917}.
+
+\bibitem[C26]{conlon} D.~Conlon, \emph{Question~14}, in: Problem Session, reported by A.~Ghosal and C.~Schildkraut, Combinatorics, Report No.~1/2026, Oberwolfach Rep.\ 23 (2026), no.~1, p.~74. \url{https://doi.org/10.4171/OWR/2026/1}.
+
+\bibitem[CFLS15]{CFLS} D.~Conlon, J.~Fox, C.~Lee and B.~Sudakov, \emph{The Erd\H{o}s--Gy\'arf\'as problem on generalized Ramsey numbers}, Proc.\ Lond.\ Math.\ Soc.\ 110 (2015), no.~1, 1--18. \url{https://doi.org/10.1112/plms/pdu049}; \url{https://arxiv.org/abs/1403.0250}.
+
+\bibitem[CT21]{CT} D.~Conlon and M.~Tyomkyn, \emph{Repeated patterns in proper colorings}, SIAM J.~Discrete Math.\ 35 (2021), no.~3, 2249--2264. \url{https://doi.org/10.1137/21m1414103}; \url{https://arxiv.org/abs/2002.00921}.
+
+\bibitem[EG97]{EG} P.~Erd\H{o}s and A.~Gy\'arf\'as, \emph{A variant of the classical Ramsey problem}, Combinatorica 17 (1997), no.~4, 459--467. \url{https://doi.org/10.1007/BF01195000}.
+
+\bibitem[GJXZ20]{XZJG} G.~Ge, Y.~Jing, Z.~Xu and T.~Zhang, \emph{Color isomorphic even cycles and a related Ramsey problem}, SIAM J.~Discrete Math.\ 34 (2020), no.~3, 1999--2008. \url{https://doi.org/10.1137/20m1329652}; \url{https://arxiv.org/abs/2004.01932}.
+
+\bibitem[J22]{Janzer} O.~Janzer, \emph{Rainbow Tur\'an number of even cycles, repeated patterns and blow-ups of cycles}, Israel J.~Math.\ 253 (2022), no.~2, 813--840. \url{https://doi.org/10.1007/s11856-022-2380-9}; \url{https://arxiv.org/abs/2006.01062}.
+
+\bibitem[LY22]{LY} X.-C.~Liu and X.~Yang, \emph{On color isomorphic pairs in proper edge colourings of complete graphs}, arXiv:2201.00838, 2022. \url{https://arxiv.org/abs/2201.00838}.
+
+\bibitem[PW24]{PW} M.~Pil\'sniak and M.~Wo\'zniak, \emph{Triangle-distinguishing edge colorings of complete graphs}, arXiv:2407.19050, 2024. \url{https://arxiv.org/abs/2407.19050}.
+
+\bibitem[XG22]{XG} Z.~Xu and G.~Ge, \emph{On color isomorphic subdivisions}, Discrete Math.\ 345 (2022), no.~5, 112805. \url{https://doi.org/10.1016/j.disc.2022.112805}; \url{https://arxiv.org/abs/2009.01074}.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$K_n, n, g(n)$ & Complete graph on $n$ vertices; smallest number of colours in an admissible edge-colouring of $K_n$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:g_s1]{p.~\pageref*{nt:g_s1}}} \\
+$c, \varepsilon$ & In the introduction: positive constants in the bounds quoted from~\cite{conlon} & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:c_s1]{p.~\pageref*{nt:c_s1}}} \\
+$f_k(n,H), H$ & Smallest number of colours in a proper edge-colouring of $K_n$ without $k$ disjoint colour-isomorphic copies of the graph $H$; in \cref{sec:intro}, $k$ is this number of copies & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:f_s1]{p.~\pageref*{nt:f_s1}}} \\
+$q, d, m, s$ & Power of two $q=2^d$, number of groups $m=q^2$, number of labels in a group $s=q^4$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:q_s2]{p.~\pageref*{nt:q_s2}}} \\
+$i, j, k, x, y, z$ & In the upper bound: group indices $i,j,k$ and labels $x,y,z$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:grp_s2]{p.~\pageref*{nt:grp_s2}}} \\
+$(i,x), a_i, b_i, x_r$ & Vertex with group $i$ and label $x$; quotient $a_i$ and remainder (slope) $b_i$ of $i$ on division by $q$; base-$q$ digit $x_r$ of $x$, $0\le r\le 3$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:grp_s2]{p.~\pageref*{nt:grp_s2}}} \\
+$F, E, \mathbb F_2, \kappa, H_i$ & Fields with $8q$, $m$ and $2$ elements; integer $\kappa$ identified with an element of $F$; affine function $H_i(t)=a_i+tb_i$ of the variable $t\in F$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:F_s2]{p.~\pageref*{nt:F_s2}}} \\
+$P_x, \theta_j$ & Affine function on $E$ assigned to the label $x$; element of $E$ assigned to the group $j$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:P_s2]{p.~\pageref*{nt:P_s2}}} \\
+$\lambda_{bb'}$ & Coordinate map $F\to\mathbb F_2$ at the lowest binary position where $b$ and $b'$ differ; zero if $b=b'$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:lam_s2]{p.~\pageref*{nt:lam_s2}}} \\
+$r, t_0, t_1, e, t_e$ & First position where the digits of two labels differ, the two evaluation points, the selected index and the selected point & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:int_s2]{p.~\pageref*{nt:int_s2}}} \\
+$r'$ & In the case of one group: first position where the digits of $y$ and $z$ differ & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:decode}, \mbox{\hyperref[nt:rp_s2]{p.~\pageref*{nt:rp_s2}}} \\
+$b, b', \eta, h, t$ & In the case of two groups: slopes of the lower and upper group, stored bit, stored value, evaluation point & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:decode}, \mbox{\hyperref[nt:eta_s2]{p.~\pageref*{nt:eta_s2}}} \\
+$N, k, R, c$ & In the lower bound: maximizing number of vertices, $k=g(N)$, ratio $R=(N-1)/k$, admissible colouring of $K_N$ with $k$ colours & \mbox{\cref{sec:lower}} & Sec.~3, \mbox{\hyperref[nt:R_s3]{p.~\pageref*{nt:R_s3}}} \\
+$t, \ell$ & In the lower bound: size of a set of vertices and number of colours inside it & \mbox{\cref{sec:lower}} & (\ref*{eq:ratio}), \mbox{\hyperref[eq:ratio]{p.~\pageref*{eq:ratio}}} \\
+$u, v, w, x, y, z$ & In the lower bound: vertices of $K_N$ & \mbox{\cref{sec:lower}} & Lem.~\ref*{lem:edges}, \mbox{\hyperref[nt:V_s3]{p.~\pageref*{nt:V_s3}}} \\
+$\alpha, \beta, S_\alpha$ & Colours; union of the representatives of the multisets $\{\alpha,\alpha,\beta\}$ & \mbox{\cref{sec:lower}} & Sec.~3, \mbox{\hyperref[nt:S_s3]{p.~\pageref*{nt:S_s3}}} \\
+$A_x, \nu_x$ & Vertices outside $S_\alpha$ joined to $x\in S_\alpha$ by colour $\alpha$; number of colours inside $A_x$ & \mbox{\cref{sec:lower}} & Lem.~\ref*{lem:edges}, \mbox{\hyperref[nt:A_s3]{p.~\pageref*{nt:A_s3}}} \\
+colour-isomorphic & Said of two triangles with a bijection between their vertex sets that preserves the colours of the edges; equivalently, with the same multiset of colours & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:ci_s1]{p.~\pageref*{nt:ci_s1}}} \\
+admissible & Said of an edge-colouring without two vertex-disjoint colour-isomorphic triangles & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:g_s1]{p.~\pageref*{nt:g_s1}}} \\
+group, label & First coordinate $i$ and second coordinate $x$ of a vertex $(i,x)$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:grp_s2]{p.~\pageref*{nt:grp_s2}}} \\
+slope & Remainder $b_i$ of the group $i$ on division by $q$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:slope_s2]{p.~\pageref*{nt:slope_s2}}} \\
+external colour & Colour~\eqref{eq:ext} of an edge between two different groups & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:ext_s2]{p.~\pageref*{nt:ext_s2}}} \\
+internal colour & Colour~\eqref{eq:int} of an edge inside a group & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:intc_s2]{p.~\pageref*{nt:intc_s2}}} \\
+evaluation point & Element $t_e$ of $F$ at which an internal colour records the value of $H_i$ & \mbox{\cref{sec:upper}} & Sec.~2, \mbox{\hyperref[nt:evp_s2]{p.~\pageref*{nt:evp_s2}}} \\
+repeated group, $\sigma$ & For a triangle in two groups: the group that contains two of its vertices, and its slope $\sigma$ & \mbox{\cref{sec:upper}} & Prop.~\ref*{prop:decode}, \mbox{\hyperref[nt:rep_s2]{p.~\pageref*{nt:rep_s2}}} \\
+representative & Triangle chosen for a multiset of three colours that occurs on a triangle & \mbox{\cref{sec:lower}} & Sec.~3, \mbox{\hyperref[nt:S_s3]{p.~\pageref*{nt:S_s3}}} \\
+good edge & Edge of colour $\alpha$ with both endpoints in $S_\alpha$ & \mbox{\cref{sec:lower}} & Sec.~3, \mbox{\hyperref[nt:good_s3]{p.~\pageref*{nt:good_s3}}} \\
+\end{longtable}
+\end{document}
